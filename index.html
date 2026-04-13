@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 peisongdou. All rights reserved. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>艺术地球 ArtGlobe - 全球建筑风格交互图鉴</title>
+  <meta name="description" content="在3D交互式地球上探索全球58国近千座著名建筑与名胜，从古希腊帕特农神庙到迪拜哈利法塔，跨越7大文化板块的建筑文明之旅。">
+  <meta name="author" content="peisongdou">
+  <meta name="copyright" content="Copyright (c) 2026 peisongdou. All rights reserved.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 加载画面 -->
+  <div id="loading-screen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">ArtGlobe</div>
+    <div class="loading-sub">正在加载全球建筑风格数据...</div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <canvas id="globe-canvas"></canvas>
+
+  <!-- 顶部导航 -->
+  <div class="top-bar">
+    <div class="logo">
+      <span class="logo-title">🌍 艺术地球</span>
+      <span class="logo-subtitle">全球58国近千座建筑交互图鉴</span>
+    </div>
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="search-input" placeholder="搜索建筑或风格...">
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- 左侧板块筛选 -->
+  <div class="sidebar-left" id="sidebar-left">
+    <!-- JS动态生成 -->
+  </div>
+
+  <!-- 右侧详情面板 -->
+  <div class="detail-panel" id="detail-panel">
+    <button class="detail-close" id="detail-close">✕</button>
+    <div class="detail-image-wrapper">
+      <img class="detail-image" id="detail-image" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="detail-image-placeholder" id="detail-placeholder" style="display:none;"></div>
+      <div class="detail-image-gradient"></div>
+    </div>
+    <div class="detail-content">
+      <div class="detail-name" id="detail-name"></div>
+      <div class="detail-name-en" id="detail-name-en"></div>
+      <div class="detail-tags" id="detail-tags"></div>
+      <div class="detail-divider"></div>
+      <div class="detail-description" id="detail-description"></div>
+      <div class="detail-location" id="detail-location">
+        <span>📍</span>
+        <span id="detail-coords"></span>
+      </div>
+      <a class="pinterest-btn" id="pinterest-btn" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+        在 Pinterest 探索
+      </a>
+    </div>
+  </div>
+
+  <!-- 图例 -->
+  <div class="legend-container">
+    <div class="legend-toggle" id="legend-toggle">📋</div>
+    <div class="legend-panel" id="legend-panel">
+      <div class="legend-title">板块颜色图例</div>
+      <div id="legend-items">
+        <!-- JS动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计 -->
+  <div class="stats-badge" id="stats-badge">
+    显示 <span class="stats-count" id="stats-count">0</span> / <span id="stats-total">0</span> 个建筑
+  </div>
+
+  <!-- Three.js via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Data (non-module, loads globals) -->
+  <script src="js/data.js"></script>
+  <script src="js/pinterest-search.js"></script>
+
+  <!-- Main App (ES module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
